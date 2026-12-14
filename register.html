@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Регистрация</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Регистрация</h1>
+    <div id="message" class="message" hidden></div>
+
+    <form id="registerForm" novalidate autocomplete="on">
+      <label for="name">Име</label>
+      <input type="text" id="name" name="name" autocomplete="name" maxlength="50" required>
+
+      <label for="email">Имейл</label>
+      <input type="email" id="email" name="email" autocomplete="email" maxlength="100" required>
+
+      <label for="password">Парола</label>
+      <div class="password-wrap">
+        <input type="password" id="password" name="password" autocomplete="new-password" maxlength="128" required>
+        <button type="button" class="toggle-pw" data-target="password" aria-label="Покажи паролата">👁</button>
+      </div>
+      <div class="strength"><div id="strengthBar"></div></div>
+      <small id="strengthLabel" class="hint"></small>
+      <small class="hint">Мин. 8 символа: малка и главна буква, цифра и специален символ.</small>
+
+      <label for="password2">Повторете паролата</label>
+      <input type="password" id="password2" name="password2" autocomplete="new-password" maxlength="128" required>
+
+      <!-- Защита от ботове: проста CAPTCHA -->
+      <label for="captcha" id="captchaQuestion"></label>
+      <input type="text" id="captcha" inputmode="numeric" maxlength="3" required>
+
+      <!-- Защита от ботове: honeypot (скрито поле за ботове) -->
+      <div class="hp" aria-hidden="true">
+        <label for="website">Уебсайт</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" id="terms" required> Съгласен/на съм с условията за ползване
+      </label>
+
+      <button type="submit" id="registerBtn" class="primary">Регистрация</button>
+    </form>
+
+    <p class="links"><a href="index.html">Вече имате акаунт? Вход</a></p>
+  </main>
+
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>

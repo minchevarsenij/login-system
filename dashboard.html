@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Моят профил</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- auth-pending скрива страницата, докато не се провери входът -->
+<body class="auth-pending" data-protected="true">
+  <nav class="topbar">
+    <span>🔒 Защитена зона</span>
+    <div>
+      <a href="admin.html" id="adminLink" hidden>Админ панел</a>
+      <button type="button" id="logoutBtn">Изход</button>
+    </div>
+  </nav>
+
+  <main class="card wide">
+    <h1>Здравейте, <span id="userName"></span>!</h1>
+    <div id="message" class="message" hidden></div>
+
+    <table class="info">
+      <tr><th>Имейл</th><td id="userEmail"></td></tr>
+      <tr><th>Роля</th><td id="userRole"></td></tr>
+      <tr><th>Имейл потвърден</th><td>✅ Да</td></tr>
+      <tr><th>Регистриран на</th><td id="userCreated"></td></tr>
+      <tr><th>Последен вход</th><td id="userLastLogin"></td></tr>
+    </table>
+
+    <h2>Промяна на името</h2>
+    <form id="nameForm" novalidate>
+      <input type="text" id="newName" maxlength="50" required>
+      <button type="submit" id="nameBtn" class="primary">Запази</button>
+    </form>
+
+    <h2>Смяна на паролата</h2>
+    <p>Ще получите имейл с линк за задаване на нова парола.</p>
+    <button type="button" id="resetPwBtn">Изпрати линк за смяна</button>
+  </main>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

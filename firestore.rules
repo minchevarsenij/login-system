@@ -1,0 +1,70 @@
+rules_version = '2';
+
+// Security Rules за Firestore.
+// Публикуване: Firebase Console → Firestore Database → Rules (копирайте този файл)
+// или с CLI: firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Помощни функции ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+    function verified() {
+      return signedIn() && request.auth.token.email_verified == true;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function isAdmin() {
+      return verified() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    function validName(n) {
+      return n is string && n.size() >= 2 && n.size() <= 50;
+    }
+    function lastLoginOk(data) {
+      return !('lastLogin' in data) || data.lastLogin == request.time;
+    }
+
+    // ---------- Потребителски профили ----------
+    match /users/{uid} {
+
+      // Четене: само собственикът (с потвърден имейл) или администратор
+      allow get: if (isOwner(uid) && verified()) || isAdmin();
+      allow list: if isAdmin();
+
+      // Създаване: само собственият профил, само позволени полета,
+      // ролята задължително е "user" (никой не може сам да стане admin)
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['name', 'email', 'role', 'createdAt', 'lastLogin'])
+        && request.resource.data.keys().hasAll(['name', 'email', 'role', 'createdAt'])
+        && validName(request.resource.data.name)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'user'
+        && request.resource.data.createdAt == request.time
+        && lastLoginOk(request.resource.data);
+
+      // Промяна: собственикът може да сменя само името и lastLogin.
+      // Администраторът може да сменя и ролята.
+      allow update: if
+        (isOwner(uid) && verified()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'lastLogin'])
+          && validName(request.resource.data.name)
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastLogin'])
+               || request.resource.data.lastLogin == request.time))
+        ||
+        (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'role'])
+          && request.resource.data.role in ['user', 'admin']);
+
+      // Изтриване: само администратор
+      allow delete: if isAdmin();
+    }
+
+    // Всичко останало е забранено по подразбиране
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

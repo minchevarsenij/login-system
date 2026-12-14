@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Админ панел</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-pending" data-protected="true">
+  <nav class="topbar">
+    <span>🛡 Админ панел</span>
+    <div>
+      <a href="dashboard.html">Моят профил</a>
+      <button type="button" id="logoutBtn">Изход</button>
+    </div>
+  </nav>
+
+  <main class="card wide">
+    <h1>Потребители</h1>
+    <div id="message" class="message" hidden></div>
+    <table class="users">
+      <thead>
+        <tr><th>Име</th><th>Имейл</th><th>Роля</th><th>Регистриран</th><th>Последен вход</th></tr>
+      </thead>
+      <tbody id="usersBody"></tbody>
+    </table>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
